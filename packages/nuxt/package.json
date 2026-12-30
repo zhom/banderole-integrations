@@ -1,6 +1,6 @@
 {
   "name": "nuxt-banderole",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Makes one executable of the app, with Node.js in it, for Linux, macOS and Windows",
   "license": "MIT",
   "author": "zhom",
@@ -37,6 +37,6 @@
   },
   "dependencies": {
     "@nuxt/kit": "^3.0.0 || ^4.0.0",
-    "banderole-cli": "^0.4.0"
+    "banderole-cli": "^0.5.0"
   }
 }
