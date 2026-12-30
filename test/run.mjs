@@ -4,7 +4,7 @@
 // takes the other files from the app without the number.
 import assert from "node:assert/strict";
 import { execSync, spawn } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -16,7 +16,8 @@ assert(variant && existsSync(source), `There is no test app for "${variant}"`);
 const framework = variant.replace(/-\d+$/, "");
 
 const run = (command, cwd) => execSync(command, { cwd, stdio: "inherit" });
-const work = mkdtempSync(join(tmpdir(), "banderole-test-"));
+// The temp directory of Windows can have a short name such as RUNNER~1.
+const work = mkdtempSync(join(realpathSync.native(tmpdir()), "banderole-test-"));
 const app = join(work, "app");
 cpSync(resolve("test", "apps", framework), app, { recursive: true });
 cpSync(source, app, { recursive: true });
@@ -64,7 +65,8 @@ try {
   assert.equal((await read("/hello.txt")).trim(), "public file");
   const page = await read("/");
   assert.match(page.replaceAll("<!-- -->", ""), new RegExp(`Hello from ${framework}`));
-  const scripts = [...page.matchAll(/(?:src|href)="(?:\.)?(\/[^"]+\.js)(?:\?[^"]*)?"/g)].map(([, path]) => path);
+  // `src="/a.js"`, `href="./a.js"` and `import("./a.js")`
+  const scripts = [...page.matchAll(/["']\.?(\/[^"'\s]+\.js)\b/g)].map(([, path]) => path);
   for (const script of scripts) await read(script);
   if (framework !== "astro") assert(scripts.length > 0, "The page has no client scripts");
   const { hash, node } = JSON.parse(await read("/api/hash"));

@@ -2,7 +2,8 @@ import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AstroConfig, AstroIntegration } from "astro";
 import type { BundleOptions } from "banderole-cli";
-import { bundleOutput, describe, importedPackages } from "../../../shared/bundle-output.js";
+import { bundleOutput, describe } from "../../../shared/bundle-output.js";
+import { importedPackages } from "../../../shared/imported-packages.js";
 
 /** `output` is relative to the project. The default is `out/<name>`. */
 export type BanderoleOptions = Pick<BundleOptions, "output" | "name">;

@@ -2,7 +2,8 @@ import { resolve } from "node:path";
 import node, { type AdapterOptions } from "@sveltejs/adapter-node";
 import type { Adapter } from "@sveltejs/kit";
 import type { BundleOptions } from "banderole-cli";
-import { bundleOutput, describe, importedPackages } from "../../../shared/bundle-output.js";
+import { bundleOutput, describe } from "../../../shared/bundle-output.js";
+import { importedPackages } from "../../../shared/imported-packages.js";
 
 /**
  * The options of @sveltejs/adapter-node, and `output` and `name` of the executable. `output` is
