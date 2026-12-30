@@ -1,4 +1,4 @@
-name: Test
+name: CI
 
 on:
   push:
@@ -52,3 +52,32 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test -- ${{ matrix.framework }} ${{ matrix.manager }}
+
+  # npm trusts this workflow file (trusted publishing), so there is no token. When the file gets
+  # another name, change the trusted publisher of each package on npmjs.com too.
+  publish:
+    if: github.event_name == 'push'
+    needs: [check, app]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - name: Publish the versions that npm does not have
+        run: |
+          for directory in packages/*/; do
+            name=$(jq -r .name "$directory/package.json")
+            version=$(jq -r .version "$directory/package.json")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name $version is on npm"
+            else
+              npm publish "./$directory" --access public
+            fi
+          done

@@ -1,6 +1,6 @@
 {
   "name": "svelte-adapter-banderole",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SvelteKit adapter that makes one executable of an app, with Node.js in it, for Linux, macOS and Windows",
   "license": "MIT",
   "author": "zhom",
