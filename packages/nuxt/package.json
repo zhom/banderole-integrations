@@ -1,0 +1,42 @@
+{
+  "name": "nuxt-banderole",
+  "version": "0.1.0",
+  "description": "Makes one executable of the app, with Node.js in it, for Linux, macOS and Windows",
+  "license": "MIT",
+  "author": "zhom",
+  "homepage": "https://github.com/zhom/banderole-integrations/tree/main/packages/nuxt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhom/banderole-integrations.git",
+    "directory": "packages/nuxt"
+  },
+  "bugs": "https://github.com/zhom/banderole-integrations/issues",
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "nitro",
+    "banderole",
+    "single-executable",
+    "standalone",
+    "executable",
+    "binary",
+    "self-hosted"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^3.0.0 || ^4.0.0",
+    "banderole-cli": "^0.4.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "banderole-integrations",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:zhom/banderole-integrations",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "@nuxt/kit": "^4.7.1",
+    "@nuxt/schema": "^4.7.1",
+    "@sveltejs/adapter-node": "^6.0.8",
+    "@sveltejs/kit": "^3.7.0",
+    "@types/node": "^24.0.0",
+    "astro": "^7.5.5",
+    "es-module-lexer": "^3.0.6",
+    "esbuild": "^0.28.2",
+    "nitropack": "^2.14.0",
+    "typescript": "^7.1.2"
+  }
+}

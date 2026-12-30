@@ -1,0 +1,8 @@
+{
+  "name": "@example/nuxt-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "nuxt build" },
+  "dependencies": { "@node-rs/crc32": "^1.10.6", "nuxt": "^3.21.0" }
+}

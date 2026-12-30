@@ -1,0 +1,44 @@
+{
+  "name": "banderole-next",
+  "version": "0.1.0",
+  "description": "Makes one executable of a Next.js app, with Node.js in it, for Linux, macOS and Windows",
+  "license": "MIT",
+  "author": "zhom",
+  "homepage": "https://github.com/zhom/banderole-integrations/tree/main/packages/next",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhom/banderole-integrations.git",
+    "directory": "packages/next"
+  },
+  "bugs": "https://github.com/zhom/banderole-integrations/issues",
+  "keywords": [
+    "next",
+    "nextjs",
+    "next.js",
+    "banderole",
+    "single-executable",
+    "standalone",
+    "executable",
+    "binary",
+    "self-hosted"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "banderole-next": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "banderole-cli": "^0.4.0"
+  }
+}

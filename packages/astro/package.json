@@ -1,0 +1,47 @@
+{
+  "name": "astro-banderole",
+  "version": "0.1.0",
+  "description": "Astro integration that makes one executable of a site, with Node.js in it, for Linux, macOS and Windows",
+  "license": "MIT",
+  "author": "zhom",
+  "homepage": "https://github.com/zhom/banderole-integrations/tree/main/packages/astro",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhom/banderole-integrations.git",
+    "directory": "packages/astro"
+  },
+  "bugs": "https://github.com/zhom/banderole-integrations/issues",
+  "keywords": [
+    "withastro",
+    "astro",
+    "astro-integration",
+    "tooling",
+    "banderole",
+    "single-executable",
+    "standalone",
+    "executable",
+    "binary",
+    "self-hosted"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "banderole-cli": "^0.4.0",
+    "es-module-lexer": "^3.0.6"
+  },
+  "peerDependencies": {
+    "@astrojs/node": ">=9.0.0",
+    "astro": ">=5.0.0"
+  }
+}

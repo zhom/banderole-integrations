@@ -1,0 +1,48 @@
+{
+  "name": "svelte-adapter-banderole",
+  "version": "0.1.0",
+  "description": "SvelteKit adapter that makes one executable of an app, with Node.js in it, for Linux, macOS and Windows",
+  "license": "MIT",
+  "author": "zhom",
+  "homepage": "https://github.com/zhom/banderole-integrations/tree/main/packages/sveltekit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhom/banderole-integrations.git",
+    "directory": "packages/sveltekit"
+  },
+  "bugs": "https://github.com/zhom/banderole-integrations/issues",
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "svelte-adapter",
+    "sveltekit-adapter",
+    "adapter",
+    "banderole",
+    "single-executable",
+    "standalone",
+    "executable",
+    "binary",
+    "self-hosted"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "banderole-cli": "^0.4.0",
+    "es-module-lexer": "^3.0.6"
+  },
+  "peerDependencies": {
+    "@sveltejs/adapter-node": "^5.0.0 || ^6.0.0",
+    "@sveltejs/kit": "^2.0.0 || ^3.0.0"
+  }
+}

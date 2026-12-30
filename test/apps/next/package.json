@@ -1,0 +1,7 @@
+{
+  "name": "@example/next-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "build": "next build && banderole-next" },
+  "dependencies": { "@node-rs/crc32": "^1.10.6", "next": "^16.5.3", "react": "^19.3.1", "react-dom": "^19.3.1" }
+}
