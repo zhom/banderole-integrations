@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": { "build": "vite build" },
-  "dependencies": { "@node-rs/crc32": "^1.10.6" },
+  "dependencies": { "@node-rs/crc32": "^1.10.8" },
   "devDependencies": {
     "@sveltejs/adapter-node": "^6.0.8",
     "@sveltejs/kit": "^3.7.0",

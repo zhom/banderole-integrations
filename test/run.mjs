@@ -22,8 +22,9 @@ const app = join(work, "app");
 cpSync(resolve("test", "apps", framework), app, { recursive: true });
 cpSync(source, app, { recursive: true });
 
-const [{ filename, name }] = JSON.parse(
-  execSync(`npm pack --json --pack-destination "${work}"`, { cwd: join("packages", framework), encoding: "utf8" }),
+// npm 11 prints a list of packages, and npm 12 an object with the package names as keys.
+const [{ filename, name }] = Object.values(
+  JSON.parse(execSync(`npm pack --json --pack-destination "${work}"`, { cwd: join("packages", framework), encoding: "utf8" })),
 );
 const manifestPath = join(app, "package.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
@@ -71,7 +72,7 @@ try {
   if (framework !== "astro") assert(scripts.length > 0, "The page has no client scripts");
   const { hash, node } = JSON.parse(await read("/api/hash"));
   assert.equal(hash, 3904355907);
-  assert.match(node, /^v24\./);
+  assert.match(node, /^v26\./);
   console.log(`${variant} with ${manager}: ${scripts.length} client scripts, Node.js ${node}`);
 } finally {
   server.kill();

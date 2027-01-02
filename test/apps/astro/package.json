@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "scripts": { "build": "astro build" },
-  "dependencies": { "@astrojs/node": "^11.2.3", "@node-rs/crc32": "^1.10.6", "astro": "^7.5.5" }
+  "dependencies": { "@astrojs/node": "^11.2.3", "@node-rs/crc32": "^1.10.8", "astro": "^7.5.5" }
 }

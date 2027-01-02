@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "scripts": { "build": "next build && banderole-next" },
-  "dependencies": { "@node-rs/crc32": "^1.10.6", "next": "^15.5.0", "react": "^19.3.1", "react-dom": "^19.3.1" }
+  "dependencies": { "@node-rs/crc32": "^1.10.8", "next": "^15.5.31", "react": "^19.3.1", "react-dom": "^19.3.1" }
 }

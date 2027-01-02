@@ -15,11 +15,21 @@
     "@nuxt/schema": "^4.7.1",
     "@sveltejs/adapter-node": "^6.0.8",
     "@sveltejs/kit": "^3.7.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "astro": "^7.5.5",
     "es-module-lexer": "^3.0.6",
     "esbuild": "^0.28.2",
     "nitropack": "^2.14.0",
     "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": { "tar": "^8.2.3" },
+    "@vercel/nft": { "glob": "^15.0.20" },
+    "readdir-glob": { "minimatch": "^11.0.31" },
+    "svgo": { "css-select": "^7.0.0", "css-what": "^8.1.0" }
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false
   }
 }
